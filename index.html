@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xander Neeskens | Engineering Portfolio</title>
+    <style>
+        :root {
+            --blueprint-blue: #002b55; /* BAE Systems Corporate Blue */
+            --grid-line: rgba(255, 255, 255, 0.08);
+            --text-main: #e0e0e0;
+            --accent: #d2492a; /* Action Red */
+            --secondary-accent: #4da6ff; /* Technical Blue */
+            --highlight: #ffffff;
+            --card-bg: rgba(0, 15, 30, 0.85);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--blueprint-blue);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        header {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            border-bottom: 4px solid var(--secondary-accent);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--highlight);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            color: var(--secondary-accent);
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-bar {
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--grid-line);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .contact-bar a { color: var(--highlight); text-decoration: none; font-weight: bold; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section { margin-bottom: 5rem; }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--highlight);
+            border-left: 8px solid var(--accent);
+            padding-left: 1.5rem;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FLEX & GRID SYSTEMS */
+        .project-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--grid-line);
+            padding-bottom: 3rem;
+        }
+
+        .project-row:last-child { border-bottom: none; }
+
+        .project-details { flex: 1 1 450px; }
+        
+        .project-evidence { 
+            flex: 1 1 300px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1rem; 
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            color: var(--secondary-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .role-date {
+            font-family: 'Courier New', monospace;
+            color: #aaa;
+            margin-bottom: 1rem;
+            display: block;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .tech-tags { margin: 1rem 0; }
+
+        .tag {
+            background: rgba(77, 166, 255, 0.1);
+            color: var(--secondary-accent);
+            padding: 4px 10px;
+            border: 1px solid var(--secondary-accent);
+            font-size: 0.75rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .impact-box {
+            background: rgba(255,255,255,0.05);
+            border-left: 3px solid var(--highlight);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul.project-list { margin-top: 15px; margin-left: 20px; color: #ccc; }
+        ul.project-list li { margin-bottom: 12px; }
+
+        /* ASSET PLACEHOLDERS */
+        .asset-placeholder {
+            width: 100%;
+            height: 220px;
+            border: 2px dashed #555;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+
+        .asset-placeholder:hover {
+            border-color: var(--secondary-accent);
+            color: var(--secondary-accent);
+            background: rgba(77, 166, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .small-placeholder { height: 120px; font-size: 0.75rem; }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 4rem 2rem;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .project-row { flex-direction: column; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Xander Neeskens</h1>
+        <div class="tagline">Relentless Engineering Innovator & Educator</div>
+        <div class="contact-bar">
+            Bachelor of Electrical and Electronics Engineering (Honours) | UoA
+            <br>
+            <a href="mailto:xneeskens@gmail.com">xneeskens@gmail.com</a> | +61 484 914 880
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2>00. Profile & Technical Competencies</h2>
+            <div class="project-row" style="gap: 2rem; border-bottom: none; padding-bottom: 0;">
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 class="project-title" style="font-size: 1.4rem; border-bottom: 1px dashed #555; padding-bottom: 10px;">Academic & Professional Baseline</h3>
+                    <ul style="list-style: none; margin-top: 1rem; color: #ccc;">
+                        <li style="margin-bottom: 15px;">
+                            <strong style="color: var(--highlight);">Current Education:</strong><br>
+                            Bachelor of Electrical & Electronics Engineering (Honours)
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <strong style="color: var(--highlight);">Relevant Coursework:</strong><br>
+                            <span style="color: var(--secondary-accent);">MATLAB & C</span>, Analog/Digital Electronics, Object-Oriented Programming, Physics IE.
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <strong style="color: var(--highlight);">Academic Performance:</strong><br>
+                            ATAR 92.1 (Australian Science & Mathematics School).
+                        </li>
+                        <li>
+                            <strong style="color: var(--highlight);">Professional Distinction:</strong><br>
+                            "Youngest Hire" at IKEA; Promoted to Acting Coordinator.
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 class="project-title" style="font-size: 1.4rem; border-bottom: 1px dashed #555; padding-bottom: 10px;">Technical Arsenal</h3>
+                    
+                    <div style="margin-top: 1rem;">
+                        <strong style="color: var(--secondary-accent);">CAD & Manufacturing:</strong>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #aaa;">
+                            Fusion 360 (Curriculum Developer Level - Trained Teachers), SolidWorks, AutoCAD, FDM 3D Printing (>100 parts prototyped).
+                        </p>
+
+                        <strong style="color: var(--secondary-accent);">Programming & Embedded:</strong>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #aaa;">
+                            Python, Java, C/C++, MATLAB, Assembly, HTML/CSS/JS/XAML.
+                            <br><em>Specialisation:</em> Circuit Debugging, BCI/Biomedical Devices.
+                        </p>
+
+                        <strong style="color: var(--secondary-accent);">Leadership & Strategy:</strong>
+                        <p style="font-size: 0.9rem; color: #aaa;">
+                            Trained 12+ staff members (IKEA); Team Lead (F1 in Schools); Mentored students transitioning to Engineering degrees.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <hr style="border: 0; border-top: 1px solid var(--grid-line); margin-bottom: 4rem;">
+
+        <section>
+            <h2>01. Engineering Research & Systems</h2>
+
+            <div class="project-row">
+                <div class="project-details">
+                    <h3 class="project-title">BCI-Based Drone Control System</h3>
+                    <span class="role-date">Lead Researcher & Engineer | 2023–2024</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">OpenBCI Ganglion</span>
+                        <span class="tag">Arduino C++/Nano</span>
+                        <span class="tag">RF Telemetry (433MHz)</span>
+                        <span class="tag">PID Control</span>
+                    </div>
+
+                    <p><strong>Objective:</strong> Developed a wireless, hands-free flight control system utilising EEG (Brainwave) data. The system interprets Beta (13-30Hz) and Gamma (30-45Hz) waves to manipulate drone altitude in real-time.</p>
+                    
+                    <div class="impact-box">
+                        <strong>Technical Solution:</strong> Engineered a custom "air-gapped" 433MHz RF bridge to bypass Bluetooth serial limitations. Migrated flight controller from Arduino Uno to Nano to meet 250g weight/thrust requirements.
+                    </div>
+                </div>
+                <div class="project-evidence">
+                    <img src="assets/images/drone.png" alt="Drone Prototype" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                    <img src="assets/images/concentration-widget.png" alt="Concentration Widget" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                </div>
+            </div>
+
+            <div class="project-row" style="border-bottom: none;">
+                <div class="project-details">
+                    <h3 class="project-title">Early Engineering & Inventions</h3>
+                    <span class="role-date">Oliphant Awards & Independent Projects | 2020–2023</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">Mechatronics</span>
+                        <span class="tag">Sensor Automation</span>
+                        <span class="tag">Renewable Energy</span>
+                    </div>
+
+                    <p>Designed and fabricated original engineering models, demonstrating versatility across mechanical, electrical, and sensor-based domains.</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <strong style="color: var(--secondary-accent);">Oliphant Science Awards Inventions:</strong>
+                        <ul class="project-list" style="margin-top: 5px;">
+                            <li><strong>Robotic Arm (2022):</strong> Fully functional articulated arm for object manipulation.</li>
+                            <li><strong>Solar Powered Phone Charger:</strong> Portable renewable energy circuit for mobile devices.</li>
+                            <li><strong>Aerospace Model:</strong> High-fidelity rocket demonstrating aerodynamic principles.</li>
+                        </ul>
+
+                        <strong style="color: var(--secondary-accent); display: block; margin-top: 15px;">Independent Projects:</strong>
+                        <ul class="project-list" style="margin-top: 5px;">
+                            <li><strong>Rotating Solar Panel (2023):</strong> Automated system that actively rotates towards light sources for maximum efficiency.</li>
+                            <li><strong>Endothermic Sensor Module (2022):</strong> Automated temperature/humidity tracker for monitoring chemical reactions in plants.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="project-evidence">
+                    <div class="evidence-grid">
+                        <img src="assets/images/robotic-arm.jpg" alt="Robotic Arm" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                        <img src="assets/images/solar-phone-charger.jpg" alt="Solar Phone Charger" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                        <img src="assets/images/rocketry-oliphant.jpg" alt="Oliphant Rocketry" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                        <img src="assets/images/humidity-sensors.jpg" alt="Humidity Sensors" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>02. Entrepreneurship & Leadership</h2>
+
+            <div class="project-row">
+                <div class="project-details">
+                    <h3 class="project-title">Anti-Guru Learning</h3>
+                    <span class="role-date">Founder & Educator | 2025–Present</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">Curriculum Design</span>
+                        <span class="tag">Education Tech</span>
+                        <span class="tag">Mentorship</span>
+                    </div>
+
+                    <p>Founded a profitable engineering education business. Developed a 24-module technical troubleshooting course and mentored high school students transitioning into engineering.</p>
+                    
+                    <div class="impact-box">
+                        <strong>Academic Collaboration:</strong> Developed "Visual Concentration Indication" systems used as teaching material for a <strong>Flinders University PhD workshop</strong>.
+                    </div>
+                </div>
+                <div class="project-evidence">
+                    <img src="assets/images/anti-guru-logo.png" alt="Anti-Guru Logo" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                </div>
+            </div>
+
+            <div class="project-row" style="border-bottom: none;">
+                <div class="project-details">
+                    <h3 class="project-title">"Pitch a Pie" App Prototype</h3>
+                    <span class="role-date">Award Winner | 2025</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">Rapid Prototyping</span>
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">Public Speaking</span>
+                    </div>
+
+                    <p>Led an award-winning team pitch. Designed, built, and demonstrated a fully working app prototype live to judges.</p>
+                    <div class="impact-box">
+                        <strong>Achievement:</strong> Winner of the Pitch a Pie Entrepreneurial Award (2025).
+                    </div>
+                </div>
+                <div class="project-evidence">
+                    <img src="assets/images/pitch-a-pie.png" alt="Pitch a Pie Showcase" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>03. Corporate Process Optimisation</h2>
+
+            <div class="project-row" style="border-bottom: none;">
+                <div class="project-details">
+                    <h3 class="project-title">IKEA Workflow Automation Tools</h3>
+                    <span class="role-date">Process Innovator & Acting Coordinator | 2023–Present</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">Excel VBA</span>
+                        <span class="tag">Workflow Automation</span>
+                        <span class="tag">Data Analysis</span>
+                    </div>
+
+                    <p>Designed and deployed custom Excel-based automation tools to track stock and schedule projects. These tools are currently used daily by department management to reduce manual workload.</p>
+                    <div class="impact-box">
+                        <strong>Leadership:</strong> Served as <strong>temporary Acting Coordinator</strong> during a critical period. Orchestrated a high-velocity campaign that sold 1 week’s stock in 3 days, led a department rebuild, and personally trained 12+ new staff.
+                    </div>
+                </div>
+                </div>
+        </section>
+
+        <section>
+            <h2>04. Competitive Engineering</h2>
+
+            <div class="project-row" style="border-bottom: none;">
+                <div class="project-details">
+                    <h3 class="project-title">F1 in Schools - National Silver Medalist</h3>
+                    <span class="role-date">Team Lead | 2021</span>
+                    
+                    <div class="tech-tags">
+                        <span class="tag">Fusion 360</span>
+                        <span class="tag">Aerodynamics</span>
+                        <span class="tag">CNC Manufacturing</span>
+                    </div>
+
+                    <p>Team Lead for a national racing team. Managed the end-to-end design, manufacturing, and testing of a miniature CO2-powered F1 car.</p>
+                    <div class="impact-box">
+                        <strong>Result:</strong> Achieved 2nd Place Nationally. Oversaw CAD modelling and aerodynamic optimisation.
+                    </div>
+                </div>
+                <div class="project-evidence">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>05. Certificates & Recognition</h2>
+            <div class="cert-grid">
+
+                <img src="assets/images/stem-scholarship.png" alt="STEM Scholarship" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+
+                <img src="assets/images/tafe.png" alt="TAFE Certificate III in IT" style="width:100%; height:100%; object-fit:cover; border:1px solid #444;">
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Portfolio created for BAE Systems Internship Application | Xander Neeskens</p>
+        <p style="margin-top: 10px; color: #555;">&copy; 2025 All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
